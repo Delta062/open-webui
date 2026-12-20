@@ -29,6 +29,7 @@ Each change is its own commit. `git log v0.14.3..atlas/v0.14.3` is the full list
 | To-dos | On narrow screens the card starts folded and shows the current item. | `src/lib/components/chat/Messages/ResponseMessage/TodoList.svelte` |
 | Finished replies | Upstream's "collapse intermediate steps" is on by default. The closing status (`summary: true`) is the fold's title. The view lands on the start of the answer. | `StructuredOutputRenderer.svelte`, `ResponseMessage.svelte`, `ContentRenderer.svelte`, `Collapsible.svelte`, `InterfaceSettings.svelte`, `Chat.svelte` |
 | Running replies | Only the last four rows show, with "N earlier" above. | `StructuredOutputRenderer.svelte` |
+| Status | The status line shows under the model name and at the foot of the reply, while running and after. | `ResponseMessage.svelte`, `Collapsible.svelte` |
 | Look | A status `highlight` is drawn in the accent colour with a pulsing dot. Reduced motion is respected. | `StatusItem.svelte`, `app.css` |
 | Testing | `ATLAS_DISABLE_SCHEDULER=true` stops automations, timers and calendar alerts, so a copy of live data can run beside the live site. | `backend/open_webui/utils/automations.py` |
 

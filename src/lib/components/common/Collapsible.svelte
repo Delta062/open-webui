@@ -56,6 +56,7 @@
 		<button
 			type="button"
 			class="{buttonClassName} block text-start disabled:cursor-default"
+			class:hidden={attributes?.type === 'steps' && attributes?.done !== 'true'}
 			aria-expanded={open}
 			{disabled}
 			on:click={toggleOpen}

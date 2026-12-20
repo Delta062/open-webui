@@ -239,14 +239,15 @@
 
 	$: parentMessage = history.messages[message?.parentId];
 	$: statusEntries = message?.statusHistory ?? [...(message?.status ? [message?.status] : [])];
-	// When the work is folded, the closing status becomes the fold's title.
-	$: foldedSummary =
-		message.done &&
+	// The closing line of a finished reply, and whether folded work already shows it as its title.
+	$: closing = message.done
+		? ([...statusEntries].reverse().find((s) => s?.summary)?.description ?? null)
+		: null;
+	$: folded =
+		!!closing &&
 		($settings?.collapseIntermediateSteps ?? true) &&
-		message.output?.length &&
-		foldOutputSteps(buildOutputDisplayItems(message.output))[0]?.type === 'steps'
-			? ([...statusEntries].reverse().find((s) => s?.summary)?.description ?? null)
-			: null;
+		!!message.output?.length &&
+		foldOutputSteps(buildOutputDisplayItems(message.output))[0]?.type === 'steps';
 	$: hasVisibleStatus =
 		(model?.info?.meta?.capabilities?.status_updates ?? true) &&
 		statusEntries.length > 0 &&
@@ -812,7 +813,11 @@
 			<div>
 				<div class="chat-{role} w-full min-w-full">
 					<div>
-						{#if message.done && !foldedSummary && (model?.info?.meta?.capabilities?.status_updates ?? true)}
+						{#if closing}
+							{#if !folded}
+								<div class="atlas-accent py-0.5 text-[0.90625rem]">Worked for {closing}</div>
+							{/if}
+						{:else if model?.info?.meta?.capabilities?.status_updates ?? true}
 							<StatusHistory statusHistory={message?.statusHistory} />
 						{/if}
 
@@ -996,7 +1001,7 @@
 										message?.timestamp ??
 										null}
 									responseEndedAt={message?.meta?.response_ended_at ?? null}
-									stepsSummary={foldedSummary}
+									stepsSummary={closing}
 									{model}
 									onTaskClick={async (e) => {
 										console.log(e);
@@ -1066,7 +1071,9 @@
 						</div>
 
 						<!-- While running, the status line stays in view at the bottom of the reply. -->
-						{#if !message.done && statusEntries.length > 0 && (model?.info?.meta?.capabilities?.status_updates ?? true)}
+						{#if closing && hasResponseContent}
+							<div class="atlas-accent py-0.5 text-[0.90625rem]">Worked for {closing}</div>
+						{:else if !message.done && hasResponseContent && statusEntries.length > 0 && (model?.info?.meta?.capabilities?.status_updates ?? true)}
 							<div class="sticky bottom-0 z-20 max-h-[40vh] overflow-y-auto py-1 bg-base-0 dark:bg-base-900">
 								<StatusHistory statusHistory={message?.statusHistory} />
 							</div>
