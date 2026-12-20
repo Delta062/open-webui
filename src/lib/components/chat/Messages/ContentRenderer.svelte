@@ -96,7 +96,7 @@
 	export let responseStartedAt = null;
 	/** @type {number | null} */
 	export let responseEndedAt = null;
-	export let stepsSummary: string | null = null;
+	export let stepsSummary = null;
 
 	export let onSave = (e) => {};
 	export let onSourceClick = (e) => {};
