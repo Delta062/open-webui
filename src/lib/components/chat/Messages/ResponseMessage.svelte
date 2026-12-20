@@ -238,6 +238,7 @@
 	$: responseTimestamp = message?.meta?.response_ended_at ?? message?.timestamp;
 
 	$: parentMessage = history.messages[message?.parentId];
+	let showAllActions = false;
 	$: statusEntries = message?.statusHistory ?? [...(message?.status ? [message?.status] : [])];
 	// The closing line of a finished reply, and whether folded work already shows it as its title.
 	$: closing = message.done
@@ -1107,7 +1108,8 @@
 				{:else if !edit}
 					<div
 						bind:this={buttonsContainerElement}
-						class="flex items-center justify-start overflow-x-auto whitespace-nowrap buttons {($settings?.highContrastMode ??
+						class:atlas-more={showAllActions}
+						class="atlas-actions flex items-center justify-start overflow-x-auto whitespace-nowrap buttons {($settings?.highContrastMode ??
 						false)
 							? 'text-base-600 dark:text-base-500'
 							: 'text-base-600/80 dark:text-base-500/70'} mt-0.5 [&>*]:shrink-0"
@@ -1236,7 +1238,7 @@
 								<Tooltip content={$i18n.t('Copy')} placement="bottom">
 									<button
 										aria-label={$i18n.t('Copy')}
-										class="{isLastMessage || ($settings?.highContrastMode ?? false)
+										class="atlas-keep {isLastMessage || ($settings?.highContrastMode ?? false)
 											? 'visible'
 											: 'hover-reveal'} inline-flex size-7 shrink-0 items-center justify-center p-1.5 hover:bg-base-1000/5 dark:hover:bg-base-0/5 rounded-lg dark:hover:text-base-400 hover:text-base-600 transition copy-response-button"
 										on:click={() => {
@@ -1253,7 +1255,7 @@
 											aria-label={$i18n.t('Read Aloud')}
 											aria-pressed={speaking}
 											id="speak-button-{message.id}"
-											class="{isLastMessage || ($settings?.highContrastMode ?? false)
+											class="atlas-keep {isLastMessage || ($settings?.highContrastMode ?? false)
 												? 'visible'
 												: 'hover-reveal'} inline-flex size-7 shrink-0 items-center justify-center p-1.5 hover:bg-base-1000/5 dark:hover:bg-base-0/5 rounded-lg dark:hover:text-base-400 hover:text-base-600 transition"
 											on:click={() => {
@@ -1832,6 +1834,15 @@
 									{/if}
 								{/if}
 							{/if}
+						{/if}
+						{#if message.done}
+							<button
+								type="button"
+								class="atlas-keep inline-flex size-7 shrink-0 items-center justify-center rounded-lg hover:bg-base-1000/5 dark:hover:bg-base-0/5"
+								aria-label={$i18n.t('More')}
+								aria-expanded={showAllActions}
+								on:click={() => (showAllActions = !showAllActions)}>⋯</button
+							>
 						{/if}
 					</div>
 
