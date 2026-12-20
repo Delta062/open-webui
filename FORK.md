@@ -25,7 +25,7 @@ Each change is its own commit. `git log v0.14.3..atlas/v0.14.3` is the full list
 |---|---|---|
 | Status | A status event with an `id` replaces the earlier entry with the same `id`. Events without an `id` behave as upstream. | `backend/open_webui/models/chats.py`, `src/lib/components/chat/Chat.svelte` |
 | Status | While a reply is running, its status line stays at the bottom of the screen. When done it returns to the top. | `src/lib/components/chat/Messages/ResponseMessage.svelte` |
-| Scrolling | Follow the bottom on status updates and when the message area changes size. Scrolling up still stops following. | `src/lib/components/chat/Chat.svelte` |
+| Scrolling | Follow the bottom on status updates and when the message area changes size. Only an upward swipe or wheel stops following, not a layout change. | `src/lib/components/chat/Chat.svelte` |
 | To-dos | On narrow screens the card starts folded and shows the current item. | `src/lib/components/chat/Messages/ResponseMessage/TodoList.svelte` |
 | Testing | `ATLAS_DISABLE_SCHEDULER=true` stops automations, timers and calendar alerts, so a copy of live data can run beside the live site. | `backend/open_webui/utils/automations.py` |
 

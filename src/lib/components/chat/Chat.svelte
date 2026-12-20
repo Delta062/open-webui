@@ -7044,13 +7044,11 @@
 								on:scroll={(e) => {
 									if (!messagesContainerElement) return;
 									const { scrollTop, scrollHeight, clientHeight } = messagesContainerElement;
-									// Content growing below the viewport must not stop following.
-									// Safari can shift the view up while content re-renders.
+									// Only the user scrolling up stops following. Layout changes (a block folding,
+									// the to-do card closing, Safari shifting the view) must not.
 									autoScroll =
 										scrollHeight - scrollTop <= clientHeight + 5 ||
-										(autoScroll &&
-											(scrollTop >= lastScrollTop ||
-												(scrollHeight > lastScrollHeight && !userScrolled)));
+										(autoScroll && !(userScrolled && scrollTop < lastScrollTop));
 									lastScrollTop = scrollTop;
 									lastScrollHeight = scrollHeight;
 									userScrolled = false;
