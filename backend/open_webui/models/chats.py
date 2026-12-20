@@ -1465,6 +1465,8 @@ class ChatTable:
 
                 if message_id in history.get('messages', {}):
                     status_history = history['messages'][message_id].get('statusHistory', [])
+                    if status.get('id'):  # same id: replace, so a live line updates in place
+                        status_history = [s for s in status_history if s.get('id') != status['id']]
                     status_history.append(status)
                     history['messages'][message_id]['statusHistory'] = status_history
                     message = history['messages'][message_id]

@@ -2243,11 +2243,12 @@
 
 				queueMicrotask(() => bridge?.update());
 				if (type === 'status') {
-					if (message?.statusHistory) {
-						message.statusHistory = [...message.statusHistory, data];
-					} else {
-						message.statusHistory = [data];
-					}
+					// An entry with the same id is replaced, so a live line updates in place.
+					message.statusHistory = [
+						...(message?.statusHistory ?? []).filter((s) => !data?.id || s?.id !== data.id),
+						data
+					];
+					autoScrollToBottom();
 				} else if (type === 'context_compaction') {
 					if (data?.checkpoint_message_id && history.messages[data.checkpoint_message_id]) {
 						history.messages[data.checkpoint_message_id].contextSummary = data.context_summary;
