@@ -48,6 +48,7 @@
 	import Image from '$lib/components/common/Image.svelte';
 	import Tooltip from '$lib/components/common/Tooltip.svelte';
 	import RateComment from './RateComment.svelte';
+	import AtlasSheet from './AtlasSheet.svelte';
 	import WebSearchResults from './ResponseMessage/WebSearchResults.svelte';
 	import Sparkles from '$lib/components/layout/Sidebar/icons/Sparkles.svelte';
 
@@ -239,6 +240,22 @@
 
 	$: parentMessage = history.messages[message?.parentId];
 	let showAllActions = false;
+	let sheetItems = [];
+
+	// The sheet presses the original (hidden) buttons, so every action behaves as before.
+	const openActionSheet = () => {
+		const buttons = buttonsContainerElement.querySelectorAll('button[aria-label]:not(.atlas-keep)');
+		sheetItems = [...buttons].map((button) => ({
+			label: button.getAttribute('aria-label'),
+			icon: button.innerHTML,
+			run: () =>
+				(button.getAttribute('aria-label') === $i18n.t('Regenerate')
+					? (buttonsContainerElement.querySelector('.regenerate-response-button') ?? button)
+					: button
+				).click()
+		}));
+		showAllActions = true;
+	};
 	$: statusEntries = message?.statusHistory ?? [...(message?.status ? [message?.status] : [])];
 	// The closing line of a finished reply, and whether folded work already shows it as its title.
 	$: closing = message.done
@@ -1108,7 +1125,6 @@
 				{:else if !edit}
 					<div
 						bind:this={buttonsContainerElement}
-						class:atlas-more={showAllActions}
 						class="atlas-actions flex items-center justify-start overflow-x-auto whitespace-nowrap buttons {($settings?.highContrastMode ??
 						false)
 							? 'text-base-600 dark:text-base-500'
@@ -1149,7 +1165,7 @@
 								<div class="flex self-center min-w-fit" dir="ltr">
 									<button
 										aria-label={$i18n.t('Previous message')}
-										class="self-center inline-flex size-7 shrink-0 items-center justify-center p-1.5 hover:bg-base-1000/5 dark:hover:bg-base-0/5 dark:hover:text-base-400 hover:text-base-600 rounded-md transition previous-message-button"
+										class="atlas-keep self-center inline-flex size-7 shrink-0 items-center justify-center p-1.5 hover:bg-base-1000/5 dark:hover:bg-base-0/5 dark:hover:text-base-400 hover:text-base-600 rounded-md transition previous-message-button"
 										on:click={() => {
 											showPreviousMessage(message);
 										}}
@@ -1204,7 +1220,7 @@
 									{/if}
 
 									<button
-										class="self-center inline-flex size-7 shrink-0 items-center justify-center p-1.5 hover:bg-base-1000/5 dark:hover:bg-base-0/5 dark:hover:text-base-400 hover:text-base-600 rounded-md transition next-message-button"
+										class="atlas-keep self-center inline-flex size-7 shrink-0 items-center justify-center p-1.5 hover:bg-base-1000/5 dark:hover:bg-base-0/5 dark:hover:text-base-400 hover:text-base-600 rounded-md transition next-message-button"
 										on:click={() => {
 											showNextMessage(message);
 										}}
@@ -1841,10 +1857,24 @@
 								class="atlas-keep inline-flex size-7 shrink-0 items-center justify-center rounded-lg hover:bg-base-1000/5 dark:hover:bg-base-0/5"
 								aria-label={$i18n.t('More')}
 								aria-expanded={showAllActions}
-								on:click={() => (showAllActions = !showAllActions)}>{showAllActions ? '<' : '>'}</button
+								on:click={openActionSheet}
 							>
+								<svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+									><circle cx="5" cy="12" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle
+										cx="19"
+										cy="12"
+										r="1.7"
+									/></svg
+								>
+							</button>
 						{/if}
 					</div>
+
+					<AtlasSheet
+						open={showAllActions}
+						items={sheetItems}
+						onClose={() => (showAllActions = false)}
+					/>
 
 					{#if message.done && showRateComment}
 						{#key message?.annotation?.rating}
