@@ -9,7 +9,12 @@
 
 	export let todos: Array<{ id: string; content: string; status: string }> = [];
 
-	let collapsed = false;
+	// Phones: start folded, with the current item in the header, so the reply stays visible.
+	let collapsed =
+		typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+
+	$: current =
+		todos.find((t) => t.status === 'in_progress') ?? todos.find((t) => t.status === 'pending');
 
 	$: completedCount = todos.filter((t) => t.status === 'completed').length;
 	$: totalCount = todos.length;
@@ -23,14 +28,17 @@
 	>
 		<!-- Header -->
 		<div class="flex items-center justify-between px-3.5 py-2">
-			<div class="flex items-center gap-1.5 text-xs text-base-600 dark:text-base-400">
-				<TaskListIcon className="w-3.5 h-3.5" />
-				<span>
+			<div class="flex items-center gap-1.5 min-w-0 text-xs text-base-600 dark:text-base-400">
+				<TaskListIcon className="w-3.5 h-3.5 shrink-0" />
+				<span class="shrink-0">
 					{completedCount}
 					{$i18n.t('out of')}
 					{totalCount}
 					{$i18n.t('to-dos completed')}
 				</span>
+				{#if collapsed && current}
+					<span class="truncate">· {current.content}</span>
+				{/if}
 			</div>
 
 			<button
