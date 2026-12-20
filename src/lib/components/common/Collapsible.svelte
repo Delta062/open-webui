@@ -65,7 +65,7 @@
 				attributes?.done !== 'true' &&
 				!messageDone
 					? 'shimmer'
-					: ''}
+					: ''} {attributes?.summary ? 'atlas-accent' : ''}
 			"
 			>
 				<div class="">

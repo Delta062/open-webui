@@ -126,7 +126,7 @@
 		{:else}
 			<div class="flex flex-col justify-center -space-y-0.5">
 				<div
-					class="{(done || status?.done) === false
+					class="{(done || status?.done) === false && !status?.highlight
 						? 'shimmer'
 						: ''} text-base-500 dark:text-base-500 text-[0.90625rem] text-wrap"
 					class:line-clamp-1={clamp}
@@ -142,6 +142,11 @@
 						{$i18n.t('Generating search query')}
 					{:else if status?.description === 'Searching the web'}
 						{$i18n.t('Searching the web')}
+					{:else if !done && status?.highlight && status?.description?.includes(status.highlight)}
+						{@const at = status.description.lastIndexOf(status.highlight)}
+						{status.description.slice(0, at)}<span class="atlas-accent"
+							><span class="atlas-dot"></span>{status.highlight}</span
+						>{status.description.slice(at + status.highlight.length)}
 					{:else}
 						{status?.description}
 					{/if}

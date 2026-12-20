@@ -1411,3 +1411,35 @@ html.high-contrast:not(.dark) .shimmer::after {
 	outline: 2px solid rgba(59, 130, 246, 0.5);
 	outline-offset: -2px;
 }
+
+/* Atlas accent: the working line and the finished-work summary. */
+:root {
+	--atlas-accent: #6d28d9;
+}
+.dark {
+	--atlas-accent: #a78bfa;
+}
+.atlas-accent {
+	color: var(--atlas-accent);
+}
+.atlas-dot {
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-right: 5px;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: middle;
+	animation: atlas-pulse 1.6s ease-in-out infinite;
+}
+@keyframes atlas-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.atlas-dot,
+	.shimmer::after {
+		animation: none;
+	}
+}
