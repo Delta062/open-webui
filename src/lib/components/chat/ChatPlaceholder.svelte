@@ -66,9 +66,8 @@
 		resolveLocalizedModelPromptSuggestions(atSelectedModel, $i18n.language) ??
 		resolveLocalizedModelPromptSuggestions(models[selectedModelIdx], $i18n.language);
 	// A filtered list stays even when empty, so its menu can clear the filter.
-	$: showActivity =
-		!modelSuggestionPrompts?.length &&
-		(($activity?.length ?? 0) > 0 || !!($activityView.show || $activityView.actor));
+	// Fork: the home screen stays clean, without the Activity list.
+	$: showActivity = false;
 	// Until activity first loads, show neither rather than flash the defaults.
 	$: waitingForActivity = !modelSuggestionPrompts?.length && $activity === null;
 	$: selectedSuggestionPrompts =
