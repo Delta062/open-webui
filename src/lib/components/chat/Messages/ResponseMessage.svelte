@@ -243,6 +243,14 @@
 	$: closing = message.done
 		? ([...statusEntries].reverse().find((s) => s?.summary)?.description ?? null)
 		: null;
+	// Text after the last tool call: what is actually on screen once the work is folded.
+	$: answerLength = message.output?.length
+		? getOutputText(
+				message.output.slice(
+					message.output.reduce((last, item, i) => (item.type === 'message' ? last : i), -1) + 1
+				)
+			).length
+		: (message.content?.length ?? 0);
 	$: folded =
 		!!closing &&
 		($settings?.collapseIntermediateSteps ?? true) &&
@@ -1071,7 +1079,7 @@
 						</div>
 
 						<!-- While running, the status line stays in view at the bottom of the reply. -->
-						{#if closing && hasResponseContent}
+						{#if closing && answerLength > 600}
 							<div class="atlas-accent py-0.5 text-[0.90625rem]">Worked for {closing}</div>
 						{:else if !message.done && hasResponseContent && statusEntries.length > 0 && (model?.info?.meta?.capabilities?.status_updates ?? true)}
 							<div class="sticky bottom-0 z-20 max-h-[40vh] overflow-y-auto py-1 bg-base-0 dark:bg-base-900">

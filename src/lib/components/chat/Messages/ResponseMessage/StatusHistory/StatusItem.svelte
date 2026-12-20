@@ -142,11 +142,9 @@
 						{$i18n.t('Generating search query')}
 					{:else if status?.description === 'Searching the web'}
 						{$i18n.t('Searching the web')}
-					{:else if !done && status?.highlight && status?.description?.includes(status.highlight)}
-						{@const at = status.description.lastIndexOf(status.highlight)}
-						{status.description.slice(0, at)}<span class="atlas-accent"
-							><span class="atlas-dot"></span>{status.highlight}</span
-						>{status.description.slice(at + status.highlight.length)}
+					{:else if !done && status?.highlight}
+						<span class="atlas-dots" aria-hidden="true"><i></i><i></i><i></i></span
+						>{status.description}
 					{:else}
 						{status?.description}
 					{/if}

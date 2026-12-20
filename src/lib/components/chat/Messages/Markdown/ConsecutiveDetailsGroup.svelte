@@ -278,12 +278,24 @@
 	$: toolNames = tokens
 		.filter((token) => token.attributes?.type === 'tool_calls')
 		.map((token) => (token.view ? agentViewName(token.view) : (token.attributes?.name ?? 'tool')));
+	$: runningCount = tokens.filter(
+		(t) => t?.attributes?.type === 'tool_calls' && t?.attributes?.done !== 'true'
+	).length;
+	$: countLabel =
+		(tokens.every(
+			(t) => t?.attributes?.type !== 'tool_calls' || t?.attributes?.name === 'run_command'
+		)
+			? `Ran ${toolCallCount} commands`
+			: `Ran ${toolCallCount} steps`) +
+		(!messageDone && runningCount ? ` · ${runningCount} still running` : '');
 	$: groupLabel =
 		!hasRejected &&
 		pendingToolTokens.length === 0 &&
 		codeInterpreterCount === 0 &&
 		toolLabels.some(Boolean)
-			? messageDone
+			? toolCallCount > 1
+				? countLabel
+				: messageDone
 				? toolLabels.map((label, index) => label || toolNames[index]).join(', ')
 				: toolLabels.at(-1) || toolNames.at(-1)
 			: '';
