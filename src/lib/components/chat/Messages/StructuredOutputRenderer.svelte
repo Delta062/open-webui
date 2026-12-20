@@ -13,6 +13,7 @@
 	import { toast } from 'svelte-sonner';
 
 	import Markdown from './Markdown.svelte';
+	import { tidyReply } from '$lib/utils/atlasText';
 	import ConsecutiveDetailsGroup from './Markdown/ConsecutiveDetailsGroup.svelte';
 	import ContextCompactionLabel from './ContextCompactionLabel.svelte';
 	import {
@@ -133,7 +134,7 @@
 					id={`${id}-${displayItem.id}`}
 					{chatId}
 					{messageId}
-					content={formatMessageContent(displayItem.text)}
+					content={formatMessageContent(tidyReply(displayItem.text))}
 					{onOpenPath}
 					{model}
 					{save}
