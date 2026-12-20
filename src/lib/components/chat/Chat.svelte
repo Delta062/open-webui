@@ -5895,7 +5895,7 @@
 								tags_generation: $settings?.autoTags ?? true
 							}
 						: {}),
-					follow_up_generation: $settings?.autoFollowUps ?? true
+					follow_up_generation: $settings?.autoFollowUps ?? false
 				}
 			},
 			`${WEBUI_BASE_URL}/api`

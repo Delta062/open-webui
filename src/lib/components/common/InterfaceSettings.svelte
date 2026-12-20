@@ -406,7 +406,7 @@
 	const init = () => {
 		titleAutoGenerate = currentSettings?.title?.auto ?? true;
 		autoTags = currentSettings?.autoTags ?? true;
-		autoFollowUps = currentSettings?.autoFollowUps ?? true;
+		autoFollowUps = currentSettings?.autoFollowUps ?? false;
 
 		highContrastMode = currentSettings?.highContrastMode ?? false;
 
