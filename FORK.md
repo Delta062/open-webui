@@ -31,7 +31,7 @@ Each change is its own commit. `git log v0.14.3..atlas/v0.14.3` is the full list
 | Running replies | Only the last four rows show, with "N earlier" above. | `StructuredOutputRenderer.svelte` |
 | Status | The status line shows under the model name and at the foot of the reply, while running and after. | `ResponseMessage.svelte`, `Collapsible.svelte` |
 | Look | A status `highlight` is drawn in the accent colour with a pulsing dot. Reduced motion is respected. | `StatusItem.svelte`, `app.css` |
-| Chat box | Follow-up suggestions off by default. On phones the composer is plus, model, microphone, send (terminal picker inside plus). Under replies: copy, read aloud, more. Orange send button. Tool rows blue, narration grey. | `Chat.svelte`, `MessageInput.svelte`, `ResponseMessage.svelte`, `StructuredOutputRenderer.svelte`, `app.css` |
+| Chat box | Follow-up suggestions off by default. On phones the composer is plus, model, microphone, send (terminal picker inside plus). Under replies: copy, read aloud, date, and a `...` button that opens the other actions in a bottom sheet. Orange send button. Tool rows blue, narration grey. | `Chat.svelte`, `MessageInput.svelte`, `ResponseMessage.svelte`, `AtlasSheet.svelte`, `StructuredOutputRenderer.svelte`, `app.css` |
 | Reply text | Stray tool-call tags are hidden and Done / Verified / Open start their own lines (display only). | `src/lib/utils/atlasText.js`, `StructuredOutputRenderer.svelte` |
 | Testing | `ATLAS_DISABLE_SCHEDULER=true` stops automations, timers and calendar alerts, so a copy of live data can run beside the live site. | `backend/open_webui/utils/automations.py` |
 
