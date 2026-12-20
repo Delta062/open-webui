@@ -23,7 +23,6 @@
 		resolveLocalizedModelDescription,
 		resolveLocalizedModelName,
 		resolveLocalizedModelPromptSuggestions,
-		resolveLocalizedPromptSuggestions
 	} from '$lib/utils/localizedContent';
 	import Tooltip from '$lib/components/common/Tooltip.svelte';
 	import EyeSlash from '$lib/components/icons/EyeSlash.svelte';
@@ -70,14 +69,8 @@
 	$: showActivity = false;
 	// Until activity first loads, show neither rather than flash the defaults.
 	$: waitingForActivity = !modelSuggestionPrompts?.length && $activity === null;
-	$: selectedSuggestionPrompts =
-		modelSuggestionPrompts ??
-		resolveLocalizedPromptSuggestions(
-			$config?.default_prompt_suggestions,
-			$config?.default_prompt_suggestions_i18n ?? {},
-			$i18n.language,
-			(key) => $i18n.t(key)
-		);
+	// Fork: only a model's own suggestions, never the built-in examples.
+	$: selectedSuggestionPrompts = modelSuggestionPrompts ?? [];
 
 	onMount(() => {
 		mounted = true;

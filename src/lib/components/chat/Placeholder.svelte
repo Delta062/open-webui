@@ -19,7 +19,6 @@
 		resolveLocalizedModelDescription,
 		resolveLocalizedModelName,
 		resolveLocalizedModelPromptSuggestions,
-		resolveLocalizedPromptSuggestions
 	} from '$lib/utils/localizedContent';
 	import { WEBUI_API_BASE_URL, WEBUI_BASE_URL } from '$lib/constants';
 	import { firstNameOf, getGreeting } from '$lib/utils/greeting';
@@ -149,14 +148,8 @@
 	$: showActivity = false;
 	// Until activity first loads, show neither rather than flash the defaults.
 	$: waitingForActivity = !modelSuggestionPrompts?.length && $activity === null;
-	$: selectedSuggestionPrompts =
-		modelSuggestionPrompts ??
-		resolveLocalizedPromptSuggestions(
-			$config?.default_prompt_suggestions,
-			$config?.default_prompt_suggestions_i18n ?? {},
-			$i18n.language,
-			(key) => $i18n.t(key)
-		);
+	// Fork: only a model's own suggestions, never the built-in examples.
+	$: selectedSuggestionPrompts = modelSuggestionPrompts ?? [];
 
 	// Home's layout is being changed. A temporary chat has no menu to leave that from.
 	let editing = false;
