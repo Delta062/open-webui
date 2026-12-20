@@ -1486,6 +1486,7 @@ html.high-contrast:not(.dark) .shimmer::after {
 .atlas-steps .markdown-prose * {
 	color: var(--atlas-chatter);
 }
+.atlas-actions:not(.atlas-more) button:not(.atlas-keep),
 .atlas-actions:not(.atlas-more) > :not(.atlas-keep):not(:has(.atlas-keep)) {
 	display: none;
 }
