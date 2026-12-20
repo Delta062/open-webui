@@ -121,6 +121,13 @@ async def scheduler_worker_loop(app) -> None:
     Runs on every instance. Poll interval is configurable via
     SCHEDULER_POLL_INTERVAL env var (default: 10 seconds).
     """
+    import os
+
+    # For a test copy of live data: do not run automations, timers or alerts a second time.
+    if os.environ.get('ATLAS_DISABLE_SCHEDULER', '').lower() == 'true':
+        log.warning('Scheduler worker disabled by ATLAS_DISABLE_SCHEDULER')
+        return
+
     log.info(
         'Scheduler worker started (timer poll interval: %ss, scheduler poll interval: %ss)',
         TIMER_POLL_INTERVAL,
