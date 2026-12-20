@@ -907,7 +907,7 @@
 		(($machines ?? []).some((t) => t.id) || canCreateMachine || !!$selectedMachineId);
 	// Otherwise admins still find Machine in the + menu, which explains how to set one up.
 	$: showMachineMenuItem = showMachineSelector
-		? machineControlsInMenu
+		? $mobile || machineControlsInMenu
 		: $config?.features?.enable_tool_servers && $_user?.role === 'admin';
 
 	let canCreateSkill: boolean = false;
@@ -3046,7 +3046,7 @@
 
 										<!-- Keep this instance mounted to measure the full labels even while the controls are in the menu. -->
 										{#if showMachineSelector}
-											<div data-machine-controls class="flex items-center gap-1.5 shrink-0">
+											<div data-machine-controls class="flex items-center gap-1.5 shrink-0 max-md:hidden">
 												<MachineMenu
 													{selectedMachineId}
 													modelId={selectedModels[0] ?? null}
@@ -3091,12 +3091,14 @@
 											/>
 										</div>
 									{/if}
-									<ModelControls
-										selectedModels={selectedModelIds}
-										bind:chatFiles
-										bind:params
-										{onParamChange}
-									/>
+									<div class="contents max-md:hidden">
+										<ModelControls
+											selectedModels={selectedModelIds}
+											bind:chatFiles
+											bind:params
+											{onParamChange}
+										/>
+									</div>
 
 									{#if isActive && (history.messages[history.currentId]?.user_id ?? $_user?.id) === $_user?.id && prompt === '' && files.length === 0}
 										<div class=" flex items-center">
@@ -3146,7 +3148,7 @@
 											{/if}
 										{/if}
 
-										{#if callEnabled && !embedded && prompt === '' && files.length === 0 && showCallButton}
+										{#if !$mobile && callEnabled && !embedded && prompt === '' && files.length === 0 && showCallButton}
 											<div class=" flex items-center">
 												<!-- {$i18n.t('Call')} -->
 												<Tooltip
@@ -3227,9 +3229,9 @@
 															? 'send-message-button'
 															: `${inputId}-send-message-button`}
 														aria-label={$i18n.t('Send message')}
-														class="{!(prompt === '' && files.length === 0)
-															? 'bg-base-1000 text-base-0 hover:bg-base-900 dark:bg-base-0 dark:text-base-1000 dark:hover:bg-base-100 '
-															: 'text-base-0 bg-base-200 dark:text-base-900 dark:bg-base-700 disabled'} transition rounded-full p-[0.3125rem] self-center"
+														class="atlas-send {!(prompt === '' && files.length === 0)
+															? ''
+															: 'disabled'} transition rounded-full p-[0.3125rem] self-center"
 														type="submit"
 														disabled={prompt === '' && files.length === 0}
 													>
