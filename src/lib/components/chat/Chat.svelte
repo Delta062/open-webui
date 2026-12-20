@@ -4129,6 +4129,15 @@
 		}
 	};
 
+	// Keep following when the message area changes size (to-do card, keyboard, queue).
+	const followBottom = (node: HTMLElement) => {
+		const observer = new ResizeObserver(() => {
+			if (autoScroll && !$page.url.searchParams.has('message')) scrollToBottom();
+		});
+		observer.observe(node);
+		return { destroy: () => observer.disconnect() };
+	};
+
 	let processingQueueChats = new Set<string>();
 
 	const processNextInQueue = async (targetChatId: string) => {
@@ -7029,6 +7038,7 @@
 								class:px-2={embeddedInset}
 								id={messagesContainerId}
 								bind:this={messagesContainerElement}
+								use:followBottom
 								on:wheel={(e) => (userScrolled = e.deltaY < 0)}
 								on:touchmove={() => (userScrolled = true)}
 								on:scroll={(e) => {
