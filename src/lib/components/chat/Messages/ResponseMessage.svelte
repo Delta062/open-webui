@@ -1826,7 +1826,7 @@
 										>
 											<time
 												datetime={new Date(responseTimestamp * 1000).toISOString()}
-												class="hover-reveal ms-1 shrink-0 whitespace-nowrap text-[0.6875rem] tabular-nums text-base-400 dark:text-base-600 select-none"
+												class="atlas-keep ms-1 shrink-0 whitespace-nowrap text-[0.6875rem] tabular-nums text-base-400 dark:text-base-600 select-none"
 											>
 												{formatMessageTimestamp(responseTimestamp * 1000, $i18n.language)}
 											</time>
@@ -1841,7 +1841,7 @@
 								class="atlas-keep inline-flex size-7 shrink-0 items-center justify-center rounded-lg hover:bg-base-1000/5 dark:hover:bg-base-0/5"
 								aria-label={$i18n.t('More')}
 								aria-expanded={showAllActions}
-								on:click={() => (showAllActions = !showAllActions)}>⋯</button
+								on:click={() => (showAllActions = !showAllActions)}>{showAllActions ? '<' : '>'}</button
 							>
 						{/if}
 					</div>
