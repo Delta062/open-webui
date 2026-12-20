@@ -798,7 +798,7 @@
 			<div>
 				<div class="chat-{role} w-full min-w-full">
 					<div>
-						{#if model?.info?.meta?.capabilities?.status_updates ?? true}
+						{#if message.done && (model?.info?.meta?.capabilities?.status_updates ?? true)}
 							<StatusHistory statusHistory={message?.statusHistory} />
 						{/if}
 
@@ -1049,6 +1049,13 @@
 								<CodeExecutions codeExecutions={message.code_executions} />
 							{/if}
 						</div>
+
+						<!-- While running, the status line stays in view at the bottom of the reply. -->
+						{#if !message.done && statusEntries.length > 0 && (model?.info?.meta?.capabilities?.status_updates ?? true)}
+							<div class="sticky bottom-0 z-20 max-h-[40vh] overflow-y-auto py-1 bg-base-0 dark:bg-base-900">
+								<StatusHistory statusHistory={message?.statusHistory} />
+							</div>
+						{/if}
 					</div>
 				</div>
 
