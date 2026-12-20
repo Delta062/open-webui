@@ -1468,3 +1468,31 @@ html.high-contrast:not(.dark) .shimmer::after {
 		animation: none;
 	}
 }
+
+/* Folded work: tool rows in blue, in-between narration in grey, so white is the reply. */
+:root {
+	--atlas-step: #0369a1;
+	--atlas-chatter: #6b7280;
+}
+.dark {
+	--atlas-step: #7dd3fc;
+	--atlas-chatter: #8f8f8f;
+}
+.atlas-steps [aria-expanded],
+.atlas-steps [aria-expanded] * {
+	color: var(--atlas-step);
+}
+.atlas-steps .markdown-prose,
+.atlas-steps .markdown-prose * {
+	color: var(--atlas-chatter);
+}
+.atlas-actions:not(.atlas-more) > :not(.atlas-keep):not(:has(.atlas-keep)) {
+	display: none;
+}
+.atlas-send {
+	background: #c6613f;
+	color: #fff;
+}
+.atlas-send.disabled {
+	opacity: 0.45;
+}

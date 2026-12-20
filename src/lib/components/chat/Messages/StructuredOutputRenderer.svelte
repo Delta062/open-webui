@@ -276,7 +276,7 @@
 			className="w-full"
 			buttonClassName={detailButtonClassName}
 		>
-			<div slot="content">
+			<div slot="content" class="atlas-steps">
 				{#if !done && !showAllSteps && displayItem.items.length > RUNNING_ROWS}
 					<button type="button" class={detailButtonClassName} on:click={() => (showAllSteps = true)}>
 						{displayItem.items.length - RUNNING_ROWS} earlier
