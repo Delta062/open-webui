@@ -443,7 +443,7 @@
 		renderMarkdownInUserMessages = currentSettings?.renderMarkdownInUserMessages ?? true;
 		renderMarkdownInAssistantMessages = currentSettings?.renderMarkdownInAssistantMessages ?? true;
 		expandDetails = currentSettings?.expandDetails ?? false;
-		collapseIntermediateSteps = currentSettings?.collapseIntermediateSteps ?? false;
+		collapseIntermediateSteps = currentSettings?.collapseIntermediateSteps ?? true;
 		chatHoverPreview = currentSettings?.chatHoverPreview ?? true;
 		renderMarkdownInPreviews = currentSettings?.renderMarkdownInPreviews ?? true;
 

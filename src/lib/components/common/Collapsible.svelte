@@ -91,7 +91,9 @@
 							{$i18n.t('Thinking...')}
 						{/if}
 					{:else if attributes?.type === 'steps'}
-						{#if attributes.done !== 'true'}
+						{#if attributes.done === 'true' && attributes.summary}
+							Worked for {attributes.summary}
+						{:else if attributes.done !== 'true'}
 							{#if typeof attributes.duration !== 'number' || attributes.duration < 1}
 								{$i18n.t('Working...')}
 							{:else if attributes.duration < 60}

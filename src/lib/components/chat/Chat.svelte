@@ -4129,6 +4129,29 @@
 		}
 	};
 
+	// When a reply the reader was following finishes, show the answer from its first line.
+	let lastReply = { id: null as string | null, done: true };
+	const landOnAnswer = (messageId: string) => {
+		if (!autoScroll || $page.url.searchParams.has('message')) return;
+		setTimeout(() => {
+			const box = messagesContainerElement;
+			const answer = box?.querySelector(`#message-${messageId} [data-answer-start]`);
+			if (!answer || !autoScroll) return;
+			const top =
+				box.scrollTop + answer.getBoundingClientRect().top - box.getBoundingClientRect().top - 80;
+			if (box.scrollHeight - top <= box.clientHeight) return; // it fits: stay at the bottom
+			autoScroll = false;
+			box.scrollTo({ top, behavior: 'auto' });
+		}, 450); // after the fold has closed
+	};
+	const trackReply = (messages: typeof history) => {
+		const id = messages?.currentId ?? null;
+		const done = !!(id && messages.messages[id]?.done);
+		if (id === lastReply.id && done && !lastReply.done) landOnAnswer(id as string);
+		lastReply = { id, done };
+	};
+	$: trackReply(history);
+
 	// Keep following when the message area changes size (to-do card, keyboard, queue).
 	const followBottom = (node: HTMLElement) => {
 		const observer = new ResizeObserver(() => {

@@ -71,7 +71,13 @@
 	import StatusHistory from './ResponseMessage/StatusHistory.svelte';
 	import FullHeightIframe from '$lib/components/common/FullHeightIframe.svelte';
 	import OutputEditView from './OutputEditView.svelte';
-	import { getOutputText, replaceOutputMessageText, type OutputItem } from './structuredOutput';
+	import {
+		buildOutputDisplayItems,
+		foldOutputSteps,
+		getOutputText,
+		replaceOutputMessageText,
+		type OutputItem
+	} from './structuredOutput';
 	import { getChatContext } from '$lib/components/chat/context';
 
 	const { audioQueue, models } = getChatContext();
@@ -233,6 +239,14 @@
 
 	$: parentMessage = history.messages[message?.parentId];
 	$: statusEntries = message?.statusHistory ?? [...(message?.status ? [message?.status] : [])];
+	// When the work is folded, the closing status becomes the fold's title.
+	$: foldedSummary =
+		message.done &&
+		($settings?.collapseIntermediateSteps ?? true) &&
+		message.output?.length &&
+		foldOutputSteps(buildOutputDisplayItems(message.output))[0]?.type === 'steps'
+			? ([...statusEntries].reverse().find((s) => s?.summary)?.description ?? null)
+			: null;
 	$: hasVisibleStatus =
 		(model?.info?.meta?.capabilities?.status_updates ?? true) &&
 		statusEntries.length > 0 &&
@@ -798,7 +812,7 @@
 			<div>
 				<div class="chat-{role} w-full min-w-full">
 					<div>
-						{#if message.done && (model?.info?.meta?.capabilities?.status_updates ?? true)}
+						{#if message.done && !foldedSummary && (model?.info?.meta?.capabilities?.status_updates ?? true)}
 							<StatusHistory statusHistory={message?.statusHistory} />
 						{/if}
 
@@ -982,6 +996,7 @@
 										message?.timestamp ??
 										null}
 									responseEndedAt={message?.meta?.response_ended_at ?? null}
+									stepsSummary={foldedSummary}
 									{model}
 									onTaskClick={async (e) => {
 										console.log(e);

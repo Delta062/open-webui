@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getAccessToken } from '$lib/stores/session';
 	import { commentSurface, contentHash } from '$lib/components/comments/anchors';
-	import { getContext, onDestroy } from 'svelte';
+	import { getContext } from 'svelte';
 	import Collapsible from '$lib/components/common/Collapsible.svelte';
 	import FileItem from '$lib/components/common/FileItem.svelte';
 	import Image from '$lib/components/common/Image.svelte';
@@ -50,6 +50,11 @@
 	export let onUpdate: any = () => {};
 	export let onPreview: any = () => {};
 	export let onToolCallResolved: any = () => {};
+	export let stepsSummary: string | null = null;
+
+	const RUNNING_ROWS = 4;
+	let showAllSteps = false;
+	$: if (done) showAllSteps = false;
 
 	const i18n = getContext<typeof import('$lib/i18n').default>('i18n');
 	const getDetailTitle = (detailToken: OutputDetailToken): any => detailToken.summary;
@@ -85,24 +90,14 @@
 
 	$: displayItems =
 		items ??
-		($settings?.collapseIntermediateSteps
+		(($settings?.collapseIntermediateSteps ?? true)
 			? foldOutputSteps(buildOutputDisplayItems(output))
 			: buildOutputDisplayItems(output));
-
-	// Ticks the "Working for" row while a folded reply streams.
-	let now = Date.now() / 1000;
-	let clock: ReturnType<typeof setInterval> | undefined;
-	$: if (!done && displayItems[0]?.type === 'steps') {
-		clock ??= setInterval(() => (now = Date.now() / 1000), 1000);
-	} else if (clock) {
-		clearInterval(clock);
-		clock = undefined;
-	}
-	onDestroy(() => clearInterval(clock));
 
 	$: stepsAttributes = {
 		type: 'steps',
 		done: done ? 'true' : 'false',
+		summary: stepsSummary,
 		duration:
 			responseStartedAt === null
 				? null
@@ -110,7 +105,7 @@
 					? responseEndedAt === null
 						? null
 						: responseEndedAt - responseStartedAt
-					: Math.max(0, now - responseStartedAt)
+					: null
 	} as any;
 </script>
 
@@ -118,6 +113,10 @@
 	{#if displayItem.type === 'message'}
 		{#if renderMarkdown}
 			<div
+				data-answer-start={displayItems[0]?.type === 'steps' &&
+				displayItem === displayItems.find((item) => item.type === 'message')
+					? ''
+					: undefined}
 				class="markdown-prose"
 				use:commentSurface={{
 					resource_type: 'chat',
@@ -278,11 +277,16 @@
 			buttonClassName={detailButtonClassName}
 		>
 			<div slot="content">
+				{#if !done && !showAllSteps && displayItem.items.length > RUNNING_ROWS}
+					<button type="button" class={detailButtonClassName} on:click={() => (showAllSteps = true)}>
+						{displayItem.items.length - RUNNING_ROWS} earlier
+					</button>
+				{/if}
 				<svelte:self
 					id={`${id}-${displayItem.id}`}
 					{chatId}
 					{messageId}
-					items={displayItem.items}
+					items={done || showAllSteps ? displayItem.items : displayItem.items.slice(-RUNNING_ROWS)}
 					{done}
 					{model}
 					{save}
