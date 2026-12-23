@@ -4430,6 +4430,8 @@ async def write_todos(
                 d = todo.model_dump(exclude_none=True)
             elif isinstance(todo, dict):
                 d = todo
+            elif isinstance(todo, str):
+                d = {"content": todo}
             else:
                 d = dict(todo)
 
